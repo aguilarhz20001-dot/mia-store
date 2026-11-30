@@ -14,6 +14,7 @@ import {
 export default function Footer() {
   return (
     <footer className="mt-24 bg-white border-t border-brand-pink/15">
+      <div className="christmas-footer-greeting">🎄 ¡Felices fiestas de parte de Mia Store!</div>
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-3">
         <div>
           <Logo size={72} />

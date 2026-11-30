@@ -1,5 +1,6 @@
 "use client";
 
+import ChristmasDecor from "./ChristmasDecor";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
@@ -24,8 +25,9 @@ export default function SiteChrome({
   }
 
   return (
-    <>
+    <div className="christmas-store relative isolate flex min-h-screen flex-col">
       {backdrop}
+      <ChristmasDecor />
       {navbar}
       <main className="relative flex-1">
         <div aria-hidden="true" className="site-doodles" />
@@ -33,6 +35,6 @@ export default function SiteChrome({
       </main>
       {footer}
       {floating}
-    </>
+    </div>
   );
 }

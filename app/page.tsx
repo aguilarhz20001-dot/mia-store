@@ -22,9 +22,9 @@ export default async function Home() {
         <Reveal className="flex items-end justify-between gap-4">
           <h2 className="flex items-center gap-2 text-xl font-bold text-brand-ink lg:hidden">
             <Sparkles size={22} className="text-brand-pink-dark" aria-hidden="true" />
-            Productos destacados
+            Regalos y favoritos
           </h2>
-          <h2 className="hidden lg:block font-script text-5xl text-brand-ink">Lo más pedido</h2>
+          <h2 className="hidden lg:block font-script text-5xl text-brand-ink">Regalos y favoritos</h2>
           <Link href="/tienda" className="text-sm font-semibold text-brand-pink-dark hover:underline">
             Ver todos →
           </Link>
@@ -51,10 +51,10 @@ export default async function Home() {
         <Reveal>
           <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-white via-brand-pink-light to-brand-lilac-light p-2 shadow-lg shadow-brand-pink/15 ring-1 ring-brand-pink/20">
             <Image
-              src="/banner-belleza-rosa.webp"
-              alt="Belleza, estilo y todo lo que te gusta — Mia Store"
+              src="/navidad/escaparate.webp"
+              alt="Detalles para regalar esta Navidad"
               width={1200}
-              height={332}
+              height={600}
               sizes="(min-width: 576px) 36rem, 100vw"
               className="h-auto w-full"
             />

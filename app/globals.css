@@ -266,3 +266,62 @@ a.card:hover .icon-badge,
   margin-bottom: 0.3rem;
   color: var(--brand-ink);
 }
+
+/* Temporada navideña: únicamente tienda pública. */
+.christmas-store {
+  --brand-ink: #40232c;
+  --brand-pink: #c64d69;
+  --brand-pink-dark: #9b2445;
+  --brand-pink-light: #fbe5e8;
+  --brand-lilac: #a72e47;
+  --brand-lilac-dark: #8b243b;
+  --brand-lilac-light: #fff2dc;
+  background: linear-gradient(150deg,#fff7f4,#fce7ec 55%,#fff8eb);
+}
+.christmas-store .site-doodles { background-image: none; }
+.christmas-announcement { background: #8d233d; color: #fff5df; text-align:center; font-size: 12px; padding: 7px 12px; letter-spacing: .035em; }
+.christmas-store header nav { gap: 12px; }
+.christmas-store header nav img { max-width: 64px; max-height: 64px; }
+.christmas-store .card { border-color: #eac9b9; }
+.christmas-store .btn-primary { background: linear-gradient(135deg,#bd3e60,#8e2039); }
+.christmas-store .btn-pink { background: linear-gradient(135deg,#bd3e60,#8e2039); }
+.christmas-hero { position: relative; isolation:isolate; overflow:hidden; min-height: 520px; display:grid; place-items:center; border-radius: 28px; border: 1px solid #e3bd91; box-shadow: 0 14px 36px #9b24451c; padding: 36px 20px; }
+.christmas-hero-image { object-fit:cover; z-index:-2; }
+.christmas-hero-content { width:min(100%, 510px); text-align:center; padding:24px; border-radius:24px; background: #fff8f3e8; border:1px solid #fff; box-shadow:0 8px 40px #8d233d12; }
+.christmas-kicker { color:#8c5b24; font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; margin: 8px 0 12px; }
+.christmas-footer-greeting { text-align:center; padding:14px; color:#fff4df; background:#8d233d; font-weight:600; }
+.christmas-decor { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index: 30; }
+.christmas-flake { position:absolute; top:-25px; color:white; text-shadow:0 0 3px #b88b9b; opacity:.65; animation:christmas-fall linear infinite; }
+@keyframes christmas-fall { to { transform:translate(35px,110vh) rotate(180deg); } }
+.christmas-sleigh { position:absolute; top:115px; left:0; font-size:30px; white-space:nowrap; animation:christmas-flight 30s linear infinite; filter:drop-shadow(0 3px 3px #65374c44); }
+@keyframes christmas-flight { 0% {transform:translateX(105vw)} 35%,100% {transform:translateX(-240px)} }
+@media(max-width: 639px) {
+ .christmas-hero { min-height: 490px; padding: 22px 14px 120px; align-items:start; }
+ .christmas-hero-image { object-position: center bottom; }
+ .christmas-hero-content { padding:16px 12px; }
+ .christmas-hero-content h1 { font-size:clamp(2.2rem,10vw,3rem); }
+ .christmas-store header nav img { max-width:54px; max-height:54px; }
+ .christmas-flake:nth-child(n+9) { display:none; }
+ .christmas-sleigh { font-size:22px; top:100px; }
+}
+@media(prefers-reduced-motion:reduce) { .christmas-decor { display:none; } }
+/* Escaparate navideño premium */
+.christmas-store {background:radial-gradient(ellipse at top,#f5b7c5 0%,#fff2ef 42%,#fff9f2 85%);}
+.christmas-store header {background:linear-gradient(100deg,#f9cbd5,#fff0eb,#f9cbd5);border-bottom:2px solid #d9ac65;}
+.christmas-store header nav img {max-width:none;max-height:none;border-radius:50%;mix-blend-mode:multiply;}
+.christmas-announcement {background:linear-gradient(90deg,#760c28,#b20b38,#760c28);color:#fff2ce;}
+.christmas-store header nav {position:relative;}
+.christmas-store header nav::after {content:"";position:absolute;bottom:-3px;left:0;right:0;height:7px;pointer-events:none;background:radial-gradient(circle,#ffe6a2 0 2px,transparent 3.5px) 0 0/28px 7px;filter:drop-shadow(0 0 4px #d6a34b);}
+.christmas-store .nav-link[data-active=true] {background:#a80d36;color:white;border-radius:30px;padding:9px 18px;}
+.christmas-store .nav-link[data-active=true]::after {display:none;}
+.holiday-showcase {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.65fr) minmax(0,1fr);gap:16px;align-items:stretch;}
+.holiday-side {position:relative;overflow:hidden;border:5px solid white;border-radius:28px;box-shadow:0 8px 25px #9b244526;}
+.christmas-hero {min-height:0;padding:0;background:#fff0ed;border:2px solid #fff;display:block;}
+.christmas-hero-image {opacity:.18;}
+.christmas-hero-content {width:100%;background:transparent;border:0;box-shadow:none;padding:0 18px 26px;}
+.holiday-banner {display:block;width:calc(100% + 36px);max-width:none;margin:0 -18px 20px;height:auto;}
+.christmas-hero-content h1 {font-size:clamp(2rem,3.5vw,3.5rem);color:#a30d32;}
+.christmas-store .btn-primary,.christmas-store .btn-pink {background:linear-gradient(135deg,#d31a47,#900525);box-shadow:0 5px 16px #a30d3230;}
+.christmas-store footer {background:linear-gradient(#fff3ef,#f8d4d9);border-top:2px solid #d9ac65;}
+.christmas-store footer img {border-radius:50%;mix-blend-mode:multiply;}
+@media(max-width:900px){.holiday-showcase{grid-template-columns:minmax(0,1fr);}.holiday-side{display:none;}.christmas-hero{min-height:0;padding:0;}.christmas-hero-content{padding:0 14px 22px;}.holiday-banner{width:calc(100% + 28px);margin:0 -14px 16px;}.christmas-hero-content h1{font-size:clamp(2rem,8vw,3rem);}}

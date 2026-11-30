@@ -21,6 +21,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-brand-pink-light/80 backdrop-blur-md border-b border-brand-pink/20 shadow-sm shadow-brand-pink/10">
+      <div className="christmas-announcement">✦ ¡Felices fiestas! · Envíos a todo Guatemala ✦</div>
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 py-2 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-6">
         <Logo size={72} />
 
