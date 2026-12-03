@@ -1,3 +1,4 @@
+import { variantLabel } from "@/lib/variantLabel";
 import Link from "next/link";
 import PageTitle from "@/components/admin/PageTitle";
 import StatCard from "@/components/admin/StatCard";
@@ -33,7 +34,7 @@ export default async function BodegaPage({ searchParams }: { searchParams: Promi
     name: p.name,
     lastCost: lastCost.get(p.id) ?? null,
     image: p.images?.[0] ?? (variantsOf.get(p.id) ?? []).find((v) => v.images?.[0])?.images?.[0] ?? null,
-    variants: (variantsOf.get(p.id) ?? []).map((v) => ({ id: v.id, name: v.name, image: v.images?.[0] ?? null })),
+    variants: (variantsOf.get(p.id) ?? []).map((v) => ({ id: v.id, name: variantLabel(v.name, v.size), image: v.images?.[0] ?? null })),
   }));
 
   const visible = rows
@@ -98,7 +99,7 @@ export default async function BodegaPage({ searchParams }: { searchParams: Promi
                     {(variantsOf.get(r.product.id) ?? []).length > 0 && (
                       <div className="mt-1 flex flex-wrap gap-1">
                         {variantsOf.get(r.product.id)!.map((v) => (
-                          <StockEditor key={v.id} productId={r.product.id} variantId={v.id} stock={v.stock} label={v.name} />
+                          <StockEditor key={v.id} productId={r.product.id} variantId={v.id} stock={v.stock} label={variantLabel(v.name, v.size)} />
                         ))}
                       </div>
                     )}

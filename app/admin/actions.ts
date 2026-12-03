@@ -599,6 +599,8 @@ export type VariantInput = {
   id?: string;
   product_id: string;
   name: string;
+  /** Talla de este estilo (ej. «M»). Vacío = el estilo no se divide en tallas. */
+  size?: string | null;
   images: string[];
   active: boolean;
   /** Solo al crear: unidades iniciales de este estilo y lo que costó cada una */
@@ -612,7 +614,8 @@ export type VariantInput = {
 function variantError(message: string, code?: string) {
   if (code === "PGRST205" || code === "42P01")
     return "Todavía no existe la tabla de estilos. Corre el archivo supabase/variantes-y-pedidos.sql en el SQL Editor de Supabase.";
-  if (code === "23505") return "Ya hay un estilo con ese nombre en este producto.";
+  if (code === "23505") return "Ya hay un estilo con ese nombre y esa talla en este producto.";
+  if (code === "42703") return "Falta activar las tallas por estilo. Corre el archivo supabase/tallas-por-estilo.sql en el SQL Editor de Supabase.";
   if (code === "23503") return "Este estilo ya tiene compras, ventas o pedidos. Mejor ocúltalo en vez de borrarlo.";
   if (code === "PGRST202" || code === "42883")
     return "Falta activar el paso de unidades entre estilos. Corre el archivo supabase/mover-stock-estilos.sql en el SQL Editor de Supabase.";
@@ -626,12 +629,24 @@ export async function saveVariant(input: VariantInput): Promise<ActionResult> {
   const name = input.name.trim();
   if (!name) return { ok: false, error: "Escribe el nombre del estilo." };
 
+  const size = input.size?.trim() || null;
+
   if (input.id) {
+    const { data: current, error: currentError } = await supabase.from("product_variants").select("name, product_id").eq("id", input.id).single();
+    if (currentError || !current) return { ok: false, error: currentError ? variantError(currentError.message, currentError.code) : "No se encontró el estilo." };
     const { error } = await supabase
       .from("product_variants")
-      .update({ name, images: input.images, active: input.active })
+      .update({ name, size, images: input.images, active: input.active })
       .eq("id", input.id);
     if (error) return { ok: false, error: variantError(error.message, error.code) };
+    // Las otras tallas del mismo estilo comparten nombre, fotos y visibilidad: se actualizan juntas.
+    const { error: siblingsError } = await supabase
+      .from("product_variants")
+      .update({ name, images: input.images, active: input.active })
+      .eq("product_id", current.product_id as string)
+      .eq("name", current.name as string)
+      .neq("id", input.id);
+    if (siblingsError) return { ok: false, error: `Se guardó, pero no se pudieron actualizar las otras tallas: ${variantError(siblingsError.message, siblingsError.code)}` };
     refresh();
     return { ok: true, id: input.id };
   }
@@ -652,11 +667,27 @@ export async function saveVariant(input: VariantInput): Promise<ActionResult> {
     .limit(1);
   if (existingError) return { ok: false, error: variantError(existingError.message, existingError.code) };
   const isFirst = !existing || existing.length === 0;
-  const sortOrder = ((existing?.[0]?.sort_order as number | undefined) ?? -1) + 1;
+  let sortOrder = ((existing?.[0]?.sort_order as number | undefined) ?? -1) + 1;
+
+  // Otra talla de un estilo que ya existe: usa sus fotos y queda junto a él.
+  let images = input.images;
+  let active = input.active;
+  const { data: sibling } = await supabase
+    .from("product_variants")
+    .select("images, sort_order, active")
+    .eq("product_id", input.product_id)
+    .eq("name", name)
+    .order("sort_order")
+    .limit(1);
+  if (sibling && sibling.length > 0) {
+    if (images.length === 0) images = (sibling[0].images as string[] | null) ?? [];
+    sortOrder = sibling[0].sort_order as number;
+    active = sibling[0].active as boolean;
+  }
 
   const { data, error } = await supabase
     .from("product_variants")
-    .insert({ product_id: input.product_id, name, images: input.images, active: input.active, sort_order: sortOrder })
+    .insert({ product_id: input.product_id, name, size, images, active, sort_order: sortOrder })
     .select("id")
     .single();
   if (error) return { ok: false, error: variantError(error.message, error.code) };

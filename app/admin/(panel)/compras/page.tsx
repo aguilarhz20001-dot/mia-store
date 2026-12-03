@@ -1,3 +1,4 @@
+import { variantLabel } from "@/lib/variantLabel";
 import Link from "next/link";
 import { PackagePlus } from "lucide-react";
 import PageTitle from "@/components/admin/PageTitle";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ComprasPage() {
   const { error, products, purchases, variants, rows, totals } = await loadAdminData();
-  const variantName = new Map(variants.map((v) => [v.id, v.name]));
+  const variantName = new Map(variants.map((v) => [v.id, variantLabel(v.name, v.size)]));
 
   const nameOf = new Map(products.map((p) => [p.id, p.name]));
   const potential = rows.reduce((n, r) => n + r.stockSaleValue, 0);

@@ -61,6 +61,8 @@ export type VariantRow = {
   id: string;
   product_id: string;
   name: string;
+  /** Talla de este estilo (null = el estilo no se divide en tallas) */
+  size: string | null;
   images: string[] | null;
   sort_order: number;
   active: boolean;

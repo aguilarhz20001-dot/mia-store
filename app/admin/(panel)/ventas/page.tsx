@@ -1,3 +1,4 @@
+import { variantLabel } from "@/lib/variantLabel";
 import Link from "next/link";
 import PageTitle from "@/components/admin/PageTitle";
 import StatCard from "@/components/admin/StatCard";
@@ -49,7 +50,7 @@ export default async function VentasPage({ searchParams }: { searchParams: Promi
       avgCost: r.avgCost,
       variants: variants
         .filter((v) => v.product_id === r.product.id)
-        .map((v) => ({ id: v.id, name: v.name, stock: v.stock })),
+        .map((v) => ({ id: v.id, name: variantLabel(v.name, v.size), stock: v.stock })),
     }));
 
   return (

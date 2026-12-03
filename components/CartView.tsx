@@ -117,7 +117,7 @@ export default function CartView({ products }: { products: Product[] }) {
     // 2) Armar el mensaje y abrir WhatsApp
     const productLines = lines
       .map(({ item, product, variant }) => {
-        const details = [variant ? `estilo ${variant.name}` : "", item.size ? `talla ${item.size}` : ""].filter(Boolean).join(", ");
+        const details = [variant ? `estilo ${variant.name}` : "", item.size ?? variant?.size ? `talla ${item.size ?? variant?.size}` : ""].filter(Boolean).join(", ");
         return `• ${item.qty} x ${product.name}${details ? ` (${details})` : ""} — ${formatQ(product.price * item.qty)}`;
       })
       .join("\n");
@@ -168,7 +168,7 @@ export default function CartView({ products }: { products: Product[] }) {
                 <Link href={`/producto/${product.slug}`} className="font-semibold text-brand-ink hover:text-brand-pink-dark">
                   {product.name}
                 </Link>
-                {variant && <p className="text-sm text-brand-ink/60">Estilo: {variant.name}</p>}
+                {variant && <p className="text-sm text-brand-ink/60">Estilo: {variant.name}{variant.size ? ` · Talla ${variant.size}` : ""}</p>}
                 {item.size && <p className="text-sm text-brand-ink/60">Talla {item.size}</p>}
                 <p className="text-brand-pink-dark font-bold mt-1">{formatQ(product.price)}</p>
                 <div className="mt-2 flex items-center justify-between">

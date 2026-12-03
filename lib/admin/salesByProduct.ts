@@ -1,3 +1,4 @@
+import { variantLabel } from "@/lib/variantLabel";
 import type { ProductRow } from "@/lib/products";
 import type { SaleRow, VariantRow } from "./types";
 
@@ -33,7 +34,7 @@ export type ProductSalesGroup = {
 /** Agrupa ventas por producto (el más vendido primero). `withIds` deja el id de cada venta para poder borrarla. */
 export function groupSalesByProduct(sales: SaleRow[], products: ProductRow[], variants: VariantRow[], withIds: boolean): ProductSalesGroup[] {
   const productName = new Map(products.map((p) => [p.id, p.name]));
-  const styleName = new Map(variants.map((v) => [v.id, v.name]));
+  const styleName = new Map(variants.map((v) => [v.id, variantLabel(v.name, v.size)]));
   const byProduct = new Map<string, SaleRow[]>();
   for (const s of sales) {
     const list = byProduct.get(s.product_id) ?? [];

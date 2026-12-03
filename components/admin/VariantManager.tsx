@@ -7,6 +7,7 @@ import { ArrowRightLeft, ImagePlus, LoaderCircle, Pencil, Plus, Save, Star, Tras
 import { adjustVariantStock, deleteVariant, moveVariantStock, saveVariant } from "@/app/admin/actions";
 import type { VariantRow } from "@/lib/admin/types";
 import { removeProductMedia, uploadProductMedia } from "@/lib/admin/upload";
+import { variantLabel } from "@/lib/variantLabel";
 import StockBadge from "./StockBadge";
 
 /** Estilos de un producto (ej. la pijama con varios diseños): cada uno con sus fotos y su stock. */
@@ -25,7 +26,8 @@ export default function VariantManager({
       <h2 className="font-script text-3xl text-brand-ink">Estilos</h2>
       <p className="mt-1 text-sm text-brand-ink/65">
         Si este producto viene en varios diseños o colores (por ejemplo una pijama con distintos estampados), agrégalos aquí. El
-        cliente elige uno o varios, ve la foto de cada estilo y cada uno lleva su propio stock.
+        cliente elige uno o varios, ve la foto de cada estilo y cada uno lleva su propio stock. Si un estilo viene en varias tallas
+        (por ejemplo «Negro» en S, M y L), agrega una vez cada talla con el mismo nombre: las fotos se copian solas y cada talla lleva su stock.
       </p>
 
       <div className="mt-4 space-y-4">
@@ -72,6 +74,7 @@ function VariantCard({
   const folder = `productos/${productId}/estilos`;
 
   const [name, setName] = useState(variant?.name ?? "");
+  const [size, setSize] = useState(variant?.size ?? "");
   const [images, setImages] = useState<string[]>(variant?.images ?? []);
   const [active, setActive] = useState(variant?.active ?? true);
   const [initialQty, setInitialQty] = useState("");
@@ -137,6 +140,7 @@ function VariantCard({
       id: variant?.id,
       product_id: productId,
       name,
+      size: size.trim() || null,
       images,
       active,
       initial_qty: isNew && buyMode && qty > 0 ? qty : undefined,
@@ -151,7 +155,7 @@ function VariantCard({
       await removeProductMedia(removed);
       setRemoved([]);
     }
-    setOk(isNew ? "Estilo agregado." : "Cambios guardados.");
+    setOk(isNew ? "Agregado." : "Cambios guardados.");
     router.refresh();
   }
 
@@ -164,7 +168,7 @@ function VariantCard({
     if (target === variant.stock) return setOk("Esa ya es la cantidad actual.");
     const cost = adjCost === "" ? undefined : Number(adjCost);
     if (cost !== undefined && (!Number.isFinite(cost) || cost < 0)) return setError("El costo debe ser un número válido.");
-    if (target < variant.stock && !window.confirm(`El estilo “${variant.name}” pasará de ${variant.stock} a ${target} unidades. ¿Continuar?`)) return;
+    if (target < variant.stock && !window.confirm(`El estilo “${variantLabel(variant.name, variant.size)}” pasará de ${variant.stock} a ${target} unidades. ¿Continuar?`)) return;
 
     setSaving(true);
     const res = await adjustVariantStock({ variant_id: variant.id, new_stock: target, unit_cost: target > variant.stock ? cost : undefined });
@@ -209,7 +213,7 @@ function VariantCard({
   return (
     <div className={`card p-5 sm:p-6 ${isNew ? "border-dashed" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-semibold text-brand-ink">{isNew ? "Agregar un estilo" : variant.name}</h3>
+        <h3 className="font-semibold text-brand-ink">{isNew ? "Agregar un estilo o una talla" : variantLabel(variant.name, variant.size)}</h3>
         {!isNew && (
           <div className="flex items-center gap-3 text-sm">
             <StockBadge stock={variant.stock} />
@@ -225,7 +229,12 @@ function VariantCard({
         <div className="space-y-4">
           <div>
             <label className="adm-label">Nombre del estilo</label>
-            <input className="input-field" placeholder="Ej. Gatitos, Corazones, Rosa…" value={name} onChange={(e) => setName(e.target.value)} />
+            <input className="input-field" placeholder="Ej. Gatitos, Corazones, Negro…" value={name} onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div>
+            <label className="adm-label">Talla (opcional)</label>
+            <input className="input-field" placeholder="Ej. S, M, L, 38…" value={size} onChange={(e) => setSize(e.target.value)} />
+            <p className="mt-1 text-xs text-brand-ink/55">Déjala vacía si este estilo no se divide en tallas.</p>
           </div>
 
           <label className="flex items-center gap-2 text-sm font-medium text-brand-ink">

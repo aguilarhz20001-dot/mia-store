@@ -6,6 +6,8 @@ import { getPublicClient } from "./supabase/public";
 export type ProductVariant = {
   id: string;
   name: string;
+  /** Talla de este estilo (ej. «M»). Cada talla lleva su propio stock. */
+  size?: string;
   /** Fotos del estilo (la primera es la principal) */
   images: string[];
   image?: string;
@@ -68,11 +70,12 @@ export type VariantRow = {
   sort_order: number;
   active: boolean;
   stock: number;
+  size?: string | null;
 };
 
 export function rowToVariant(row: VariantRow): ProductVariant {
   const images = row.images ?? [];
-  return { id: row.id, name: row.name, images, image: images[0], stock: row.stock, inStock: row.stock > 0 };
+  return { id: row.id, name: row.name, size: row.size ?? undefined, images, image: images[0], stock: row.stock, inStock: row.stock > 0 };
 }
 
 /** Agrega el nombre y el ícono de la categoría a un producto. */
@@ -220,7 +223,7 @@ export const getAllProducts = cache(async (): Promise<Product[]> => {
   // funcionando igual que antes (sin estilos).
   const { data: variantData, error: variantError } = await supabase
     .from("product_variants")
-    .select("id, product_id, name, images, sort_order, active, stock")
+    .select("id, product_id, name, size, images, sort_order, active, stock")
     .eq("active", true)
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });

@@ -1,5 +1,6 @@
 "use client";
 
+import { groupVariants } from "@/lib/variantGroups";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
@@ -32,7 +33,7 @@ export default function ProductGallery({ product }: { product: Product }) {
   const classic = <GalleryView key={variant?.id ?? "general"} product={product} photos={photos} styleName={styleName} />;
 
   // Con 2 o más estilos, en celular se desliza entre estilos (la vista de siempre queda para tablet y compu).
-  const hasSwipe = (product.variants ?? []).filter((v) => v.inStock).length >= 2;
+  const hasSwipe = groupVariants(product.variants).filter((g) => g.inStock).length >= 2;
   if (!hasSwipe) return classic;
   return (
     <>
@@ -60,8 +61,9 @@ function StyleSwipeGallery({ product }: { product: Product }) {
 
   const slides = useMemo<Slide[]>(() => {
     const fallback = product.images?.[0] ?? product.image;
-    const list: Slide[] = (product.variants ?? [])
-      .filter((v) => v.inStock)
+    const list: Slide[] = groupVariants(product.variants)
+      .filter((g) => g.inStock)
+      .map((g) => g.rep)
       .flatMap((v) => {
         const imgs = v.images.length > 0 ? v.images : fallback ? [fallback] : [];
         return imgs.map((src, i) => ({ key: `${v.id}-${i}`, type: "image" as const, src, variantId: v.id, name: v.name }));
